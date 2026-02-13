@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Our Story</title>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style type="text/css">
+        /* 1. SETUP PINK BACKGROUND & CENTERING */
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffe6eb; /* Light Pink Background */
+            color: #666;
+            font-family: "Microsoft YaHei", "微软雅黑", "Consolas", sans-serif; /* Original Fonts */
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 2. THE TEXT CONTAINER */
+        /* This matches the ".say" class from your original default.css */
+        #code {
+            font-size: 20px; /* Adjusted size for visibility */
+            line-height: 1.5em; /* Original spacing */
+            color: #333;
+            width: 450px; /* Fixed width to match original line-breaking behavior */
+            height: auto;
+            display: none; /* Hidden initially, shown via script */
+        }
+        
+        /* 3. FORMATTING FOR SPACES AND COMMENTS */
+        .space { margin-right: 15px; }
+        .comments { color: #dbdbdb; } /* Light grey for comments if you use them */
+        .keyword { color: #333; font-weight: bold; } /* Bold keys */
+    </style>
+</head>
+<body>
+
+    <div id="code">
+        <span class="say">同居的人，</span><br>
+        <span class="say">难以避免的是磨合，</span><br>
+        <span class="say">还有那几天大姨妈的各种...</span><br>
+        <span class="say"> </span><br>
+        <span class="say">在这里输入你的文字...</span><br>
+        <span class="say">The typing effect is ready!</span>
+    </div>
+
+    <script type="text/javascript">
+        // 4. THE ORIGINAL TYPING LOGIC (Extracted from functions.js)
+        (function($) {
+            $.fn.typewriter = function() {
+                this.each(function() {
+                    var $ele = $(this), str = $ele.html(), progress = 0;
+                    $ele.html(''); // Clear content initially
+                    $ele.show();   // Make visible
+
+                    var timer = setInterval(function() {
+                        var current = str.substr(progress, 1);
+                        
+                        if (current == '<') {
+                            // If we hit a tag (like <br> or <span>), find the end of it
+                            progress = str.indexOf('>', progress) + 1;
+                        } else {
+                            progress++;
+                        }
+                        
+                        // Update the text
+                        $ele.html(str.substring(0, progress) + (progress & 1 ? '_' : ''));
+
+                        // When finished
+                        if (progress >= str.length) {
+                            clearInterval(timer);
+                            // Remove the trailing underscore cursor
+                            $ele.html(str.substring(0, progress)); 
+                        }
+                    }, 75); // SPEED: 75ms (Original timing from functions.js)
+                });
+                return this;
+            };
+        })(jQuery);
+
+        // 5. START THE ANIMATION
+        $(document).ready(function() {
+            $("#code").typewriter();
+        });
+    </script>
+
+</body>
+</html>
